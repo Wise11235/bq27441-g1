@@ -13,8 +13,8 @@
 #include "driver/gpio.h"
 #include "bq27441.h"
 
-#define I2C_MASTER_SCL_IO          GPIO_NUM_18         /*!< gpio number for I2C master clock */
-#define I2C_MASTER_SDA_IO          GPIO_NUM_21         /*!< gpio number for I2C master data  */
+#define I2C_MASTER_SCL_IO          GPIO_NUM_6         /*!< gpio number for I2C master clock */
+#define I2C_MASTER_SDA_IO          GPIO_NUM_7         /*!< gpio number for I2C master data  */
 
 #define TEST_MEMORY_LEAK_FIRST_THRESHOLD (-110)
 
@@ -35,9 +35,16 @@ static void test_bq27441_init()
     };
     i2c_bus = i2c_bus_create(I2C_NUM_0, &conf);
 
+    // Default to 2000mAh for basic test as requested by user
+    static bq27441_config_params_t params = {
+        .design_cap = 2000,
+        .design_energy = 2000 * 3.7,
+        .full_charge_cap = 2000,
+    };
+
     bq27441_config_t bq27441_cfg = {
         .i2c_bus = i2c_bus,
-        .params = NULL,
+        .params = &params,
     };
     bq27441 = bq27441_create(&bq27441_cfg);
     TEST_ASSERT_NOT_NULL(bq27441);
@@ -84,9 +91,9 @@ TEST_CASE("bq27441 custom capacity init test", "[capacity]")
     i2c_bus = i2c_bus_create(I2C_NUM_0, &conf);
 
     bq27441_config_params_t params = {
-        .design_cap = 3000, // 3000 mAh
-        .design_energy = 3000 * 3.7, // 11100 mWh
-        .full_charge_cap = 3000,
+        .design_cap = 2000, // 2000 mAh
+        .design_energy = 2000 * 3.7, // 7400 mWh
+        .full_charge_cap = 2000,
     };
 
     bq27441_config_t bq27441_cfg = {
@@ -94,7 +101,7 @@ TEST_CASE("bq27441 custom capacity init test", "[capacity]")
         .params = &params,
     };
     
-    printf("Testing with custom capacity: 3000mAh\n");
+    printf("Testing with custom capacity: 2000mAh\n");
     bq27441 = bq27441_create(&bq27441_cfg);
     TEST_ASSERT_NOT_NULL(bq27441);
     

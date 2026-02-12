@@ -26,11 +26,11 @@ dependencies:
   idf:
     source:
       type: idf
-    version: 5.5.1
+    version: 5.5.2
 direct_dependencies:
 - espressif/cmake_utilities
 - espressif/i2c_bus
 - idf
 manifest_hash: 7ce1f75c30abadb6950db15cec14647a2c5506f999291fd929732bd2f9f70491
-target: esp32
+target: esp32s3
 version: 2.0.0
